@@ -1,0 +1,161 @@
+/*
+ * 今日のご飯診断 — スタイルシート
+ * 
+ * このファイルでは「レイアウト」と「色・文字の見た目」だけを担当します。
+ * 画面の切り替えやボタンの動きは script.js 側です。
+ */
+
+/* -------------------- 全体のリセット（ブラウザごとのズレを少し抑える） -------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* ルートの文字サイズ（rem の基準） */
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  /* 背景にうっすらグラデーション（なくても動きます） */
+  background: linear-gradient(160deg, #f0f7ff 0%, #fff8f0 100%);
+}
+
+/* -------------------- メインの枠 -------------------- */
+.app {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* -------------------- 画面セクション共通 -------------------- */
+.screen {
+  padding: 2rem 1.5rem;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* JavaScript から付け外しして、見える画面だけ表示します */
+.screen.is-hidden {
+  display: none;
+}
+
+.app-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.app-lead {
+  margin: 0 0 1.75rem;
+  text-align: center;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+/* -------------------- 質問画面 -------------------- */
+.quiz-progress {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+}
+
+.quiz-question {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 選択肢ボタンを縦に並べる */
+.quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* -------------------- 結果画面 -------------------- */
+.result-heading {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+}
+
+.result-genre {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #1e5aa8;
+}
+
+.result-text {
+  margin: 0 0 1.75rem;
+  color: #444;
+  text-align: center;
+}
+
+/* -------------------- ボタン共通 -------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 0.65rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* メインアクション（スタート） */
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* 質問の選択肢・もう一度（セカンダリ） */
+.btn-choice {
+  background: #f3f4f6;
+  color: #111;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-choice:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+}
+
+.btn-secondary:hover {
+  background: #eff6ff;
+}

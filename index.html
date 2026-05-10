@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 文字コードの指定（日本語表示に必要） -->
+  <meta charset="UTF-8">
+  <!-- スマホでもレイアウトが崩れにくくするための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ブラウザのタブに表示される名前 -->
+  <title>ご飯の気分診断</title>
+  <!-- 見た目は styles.css にまとめています -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ページ全体のラッパー（中央寄せなどに使う） -->
+  <main class="app" aria-live="polite">
+    <!-- ========== タイトル画面 ========== -->
+    <section id="screen-title" class="screen screen--title">
+      <!-- メインの見出し -->
+      <h1 class="app-title">ご飯の気分診断</h1>
+      <!-- 説明文（あとから書き換えやすいように paragraph で分離） -->
+      <p class="app-lead">
+        2つの質問に答えると、今日のおすすめ料理ジャンルがわかります（仮データです）。
+      </p>
+      <!-- 診断を始めるボタン（クリックは JavaScript で処理） -->
+      <button type="button" id="btn-start" class="btn btn-primary">
+        診断スタート
+      </button>
+    </section>
+
+    <!-- ========== 質問画面 ========== -->
+    <!-- 最初は非表示。JavaScript で表示を切り替えます -->
+    <section id="screen-quiz" class="screen screen--quiz is-hidden" aria-hidden="true">
+      <!-- 進捗表示（何問目か） -->
+      <p class="quiz-progress" id="quiz-progress" aria-label="質問の進捗"></p>
+      <!-- いま出ている質問文 -->
+      <h2 class="quiz-question" id="quiz-question"></h2>
+      <!-- 2つの選択肢ボタンを置くエリア -->
+      <div class="quiz-choices" id="quiz-choices" role="group" aria-labelledby="quiz-question"></div>
+    </section>
+
+    <!-- ========== 結果画面 ========== -->
+    <section id="screen-result" class="screen screen--result is-hidden" aria-hidden="true">
+      <h2 class="result-heading">あなたへのおすすめ</h2>
+      <!-- 結果のジャンル名（太字で見せたいので別要素） -->
+      <p class="result-genre" id="result-genre"></p>
+      <!-- 結果の説明文（あとから長文にしてもOK） -->
+      <p class="result-text" id="result-text"></p>
+      <!-- もう一度最初からやり直すボタン -->
+      <button type="button" id="btn-retry" class="btn btn-secondary">
+        もう一度診断する
+      </button>
+    </section>
+  </main>
+
+  <!-- 動きの処理はすべて script.js に書いています -->
+  <script src="script.js"></script>
+</body>
+</html>
